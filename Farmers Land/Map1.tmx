@@ -159,6 +159,9 @@
  <tileset firstgid="4376" name="ITEMS!!!" tilewidth="16" tileheight="16" tilecount="1792" columns="56">
   <image source="16x16 Assorted RPG Icons/all-assets-preview.png" width="896" height="512"/>
  </tileset>
+ <tileset firstgid="6168" name="MORE ITEMS and TOOLS!!!!" tilewidth="16" tileheight="16" tilecount="1920" columns="48">
+  <image source="16x16 Weapons RPG Icons/all-assets-preview.png" width="768" height="640"/>
+ </tileset>
  <layer id="1" name="Tile Layer 1" width="50" height="50">
   <data encoding="csv">
 3137,3188,3188,3188,3188,3188,3188,3188,3188,3188,3188,3188,3188,3188,3188,3140,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
