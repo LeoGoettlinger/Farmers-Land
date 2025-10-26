@@ -21,7 +21,7 @@ class FarmersLand(arcade.Window):
         self.spielfigur.center_y = 308
         self.szene.add_sprite("Spielfigur", self.spielfigur)
 
-        self.kamera = arcade.camera.Camera2D(self.width, self.height)
+        self.kamera = arcade.camera.Camera2D()
 
         self.solid_liste = [self.szene.get_sprite_list("Solid"), self.szene.get_sprite_list("Tile Layer 1"), self.szene.get_sprite_list("Deko")]
 
@@ -79,9 +79,9 @@ class FarmersLand(arcade.Window):
 
     def on_key_release(self, symbol, modifiers):
         if symbol == arcade.key.UP or symbol == arcade.key.W or symbol == arcade.key.DOWN or symbol == arcade.key.S:
-            self.spieler.change_y = 0
+            self.spielfigur.change_y = 0
         elif symbol == arcade.key.LEFT or symbol == arcade.key.A or symbol == arcade.key.RIGHT or symbol == arcade.key.D:
-            self.spieler.change_x = 0
+            self.spielfigur.change_x = 0
 
     def on_update(self, delta_time):
 
