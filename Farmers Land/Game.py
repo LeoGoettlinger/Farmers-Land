@@ -32,7 +32,11 @@ class FarmersLand(arcade.Window):
 
         self.hake_have = False
 
-        self.item_tisch = self.szene.get_sprite_list("Item Tisch")
+        self.item_tisch_hacke = self.szene.get_sprite_list("Item Tisch Sense")
+
+        self.item_tisch_sichel = self.szene.get_sprite_list("Item Tisch Sichel")
+
+        self.item_tisch_sword = self.szene.get_sprite_list("Item Tisch Schwert")
 
         self.level_1 = True
 
@@ -53,6 +57,8 @@ class FarmersLand(arcade.Window):
         self.level_9 = False
 
         self.level_10 = False
+
+        self.level_11 = False
 
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP or symbol == arcade.key.W:
@@ -118,7 +124,7 @@ class FarmersLand(arcade.Window):
     def on_draw(self):
         self.clear()
         self.szene.draw()
-        self.spielefigur.draw()
+        self.spielfigur.draw()
 
 F = FarmersLand()
 arcade.run()
