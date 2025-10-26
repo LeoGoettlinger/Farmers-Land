@@ -20,7 +20,8 @@ class FarmersLand(arcade.Window):
         self.spielfigur.center_x = 20
         self.spielfigur.center_y = 308
         self.szene.add_sprite("Spielfigur", self.spielfigur)
-        self.spielerliste.append(self.spielfigur)
+
+        self.kamera = arcade.camera.Camera2D(self.width, self.height)
 
         self.solid_liste = [self.szene.get_sprite_list("Solid"), self.szene.get_sprite_list("Tile Layer 1"), self.szene.get_sprite_list("Deko")]
 
@@ -62,44 +63,19 @@ class FarmersLand(arcade.Window):
 
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP or symbol == arcade.key.W:
-            self.spieler.change_y = 3
+            self.spielfigur.change_y = 3
         elif symbol == arcade.key.LEFT or symbol == arcade.key.A:
-            self.spieler.change_x = -3
+            self.spielfigur.change_x = -3
         elif symbol == arcade.key.DOWN or symbol == arcade.key.S:
-            self.spieler.change_y = -3
+            self.spielfigur.change_y = -3
         elif symbol == arcade.key.RIGHT or symbol == arcade.key.D:
-            self.spieler.change_x = 3
-        elif symbol == arcade.key.R:
-            self.setup()
+            self.spielfigur.change_x = 3
         elif symbol == arcade.key.Q:
             arcade.exit()
-        elif symbol == arcade.key.F:
-            if self.hintergrundmusik.playing:
-                arcade.stop_sound(self.hintergrundmusik)
-                arcade.play_sound(self.axel_f_musik)
-            else:
-                arcade.stop_sound(self.axel_f_musik)
-                arcade.play_sound(self.hintergrundmusik)
-        #elif symbol == arcade.key.X:
-        #    self.Tor.kill()
         elif symbol == arcade.key.C:
             self.circle_outline_kill = True
-        elif symbol == arcade.key.M:
-            if self.hintergrundmusik.playing:
-                arcade.stop_sound(self.hintergrundmusik)
-            else:
-                self.hintergrundmusik.play()
         elif symbol == arcade.key.L:
             self.gestorben = True
-        #    self.tot = True
-        #elif symbol == arcade.key.G:
-        #    self.gewonnen = True
-        #elif symbol == arcade.key.Y:
-        #    self.geist_scharf_stopp = True 
-        #elif symbol == arcade.key.V:
-        #    self.geist_collision_stopp = True
-        elif symbol == arcade.key.KEY_2:
-            self.verbleibende_zeit = 100
 
     def on_key_release(self, symbol, modifiers):
         if symbol == arcade.key.UP or symbol == arcade.key.W or symbol == arcade.key.DOWN or symbol == arcade.key.S:
@@ -108,23 +84,26 @@ class FarmersLand(arcade.Window):
             self.spieler.change_x = 0
 
     def on_update(self, delta_time):
+
+        self.kamera.position = (self.spielfigur.center_x, self.spielfigur.center_y)
     
         self.physik_engine.update()
-    
 
         self.timer -= delta_time
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.hake):
-            self.hake.kill()
+            self.hake.remove()
             self.hake_have = True
         
-        if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch) and self.hake_hake == True:
+        if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_hacke) and self.hake_have == True:
             self.hake_have = False
+            self.item_tisch_hake_have = True
          
     def on_draw(self):
+        self.kamera.use()
         self.clear()
         self.szene.draw()
         self.spielfigur.draw()
 
-F = FarmersLand()
+f = FarmersLand()
 arcade.run()
