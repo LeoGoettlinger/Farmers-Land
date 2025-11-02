@@ -29,7 +29,22 @@ class FarmersLand(arcade.Window):
 
         self.hake = self.szene.get_sprite_list("Hake")
 
+        self.sword = self.szene.get_sprite_list("Schwert")
+
+        self.sichel = self.szene.get_sprite_list("Sichel")
+
+
         self.hake_have = False
+
+        self.sichel_have = False
+
+        self.sword_have = False
+
+        self.item_tisch_hake_have = False
+
+        self.item_tisch_sichel_have = False
+
+        self.item_tisch_sword_have = False
 
         self.item_tisch_hacke = self.szene.get_sprite_list("Item Tisch Sense")
 
@@ -70,8 +85,6 @@ class FarmersLand(arcade.Window):
             self.spielfigur.change_x = 3
         elif symbol == arcade.key.Q:
             arcade.exit()
-        elif symbol == arcade.key.C:
-            self.circle_outline_kill = True
         elif symbol == arcade.key.L:
             self.gestorben = True
 
@@ -92,10 +105,26 @@ class FarmersLand(arcade.Window):
         if arcade.check_for_collision_with_list(self.spielfigur, self.hake):
             self.hake.remove()
             self.hake_have = True
+
+        if arcade.check_for_collision_with_list(self.spielfigur, self.sichel):
+            self.sichel.remove()
+            self.sichel_have = True
+        
+        if arcade.check_for_collision_with_list(self.spielfigur, self.sword):
+            self.sword.remove()
+            self.sword_have = True
         
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_hacke) and self.hake_have == True:
             self.hake_have = False
             self.item_tisch_hake_have = True
+
+        if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sichel) and self.sichel_have == True:
+            self.sichel_have = False
+            self.item_tisch_sichel_have = True
+
+        if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sword) and self.sword_have == True:
+            self.sword_have = False
+            self.item_tisch_sword_have = True
          
     def on_draw(self):
         self.kamera.use()
