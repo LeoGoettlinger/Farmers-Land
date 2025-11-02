@@ -20,10 +20,11 @@ class FarmersLand(arcade.Window):
         self.spielfigur.center_x = 20
         self.spielfigur.center_y = 308
         self.szene.add_sprite("Spielfigur", self.spielfigur)
+        self.spielerliste.append(self.spielfigur)
 
         self.kamera = arcade.camera.Camera2D()
 
-        self.solid_liste = [self.szene.get_sprite_list("Solid"), self.szene.get_sprite_list("Tile Layer 1"), self.szene.get_sprite_list("Deko")]
+        self.solid_liste = [self.szene.get_sprite_list("Solid"), self.szene.get_sprite_list("Deko")]
 
         self.physik_engine = arcade.PhysicsEngineSimple(self.spielfigur, self.solid_liste)
 
@@ -103,7 +104,7 @@ class FarmersLand(arcade.Window):
         self.kamera.use()
         self.clear()
         self.szene.draw()
-        self.spielfigur.draw()
+        self.spielerliste.draw()
 
 f = FarmersLand()
 arcade.run()
