@@ -162,12 +162,14 @@
  <tileset firstgid="6168" name="MORE ITEMS and TOOLS!!!!" tilewidth="16" tileheight="16" tilecount="1920" columns="48">
   <image source="16x16 Weapons RPG Icons/all-assets-preview.png" width="768" height="640"/>
  </tileset>
- <tileset firstgid="8088" source="Npc_1.tsx"/>
- <tileset firstgid="8089" name="tür_oben" tilewidth="16" tileheight="16" tilecount="1" columns="1">
+ <tileset firstgid="8088" name="tür_oben" tilewidth="16" tileheight="16" tilecount="1" columns="1">
   <image source="tür_oben.png" width="16" height="16"/>
  </tileset>
- <tileset firstgid="8090" name="tür_unten" tilewidth="16" tileheight="16" tilecount="1" columns="1">
+ <tileset firstgid="8089" name="tür_unten" tilewidth="16" tileheight="16" tilecount="1" columns="1">
   <image source="tür_unten.png" width="16" height="16"/>
+ </tileset>
+ <tileset firstgid="8090" name="Npc_1" tilewidth="16" tileheight="16" tilecount="1" columns="1">
+  <image source="Npc_1.png" width="16" height="16"/>
  </tileset>
  <layer id="7" name="Background" width="50" height="50">
   <data encoding="csv">
@@ -555,7 +557,7 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8088,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8090,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
