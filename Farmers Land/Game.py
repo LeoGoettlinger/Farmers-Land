@@ -33,7 +33,6 @@ class FarmersLand(arcade.Window):
 
         self.sichel = self.szene.get_sprite_list("Sichel")
 
-
         self.hake_have = False
 
         self.sichel_have = False
@@ -45,6 +44,7 @@ class FarmersLand(arcade.Window):
         self.item_tisch_sichel_have = True
 
         self.item_tisch_sword_have = True
+
 
         self.item_tisch_hacke = self.szene.get_sprite_list("Item Tisch Sense")
 
@@ -91,6 +91,10 @@ class FarmersLand(arcade.Window):
             arcade.exit()
         elif symbol == arcade.key.L:
             self.gestorben = True
+        elif symbol == arcade.key.E:
+            self.aufnahme = True
+        elif symbol == arcade.key.R:
+            self.ablage = True
 
     def on_key_release(self, symbol, modifiers):
         if symbol == arcade.key.UP or symbol == arcade.key.W or symbol == arcade.key.DOWN or symbol == arcade.key.S:
@@ -98,9 +102,9 @@ class FarmersLand(arcade.Window):
         elif symbol == arcade.key.LEFT or symbol == arcade.key.A or symbol == arcade.key.RIGHT or symbol == arcade.key.D:
             self.spielfigur.change_x = 0
         elif symbol == arcade.key.E:
-            self.aufnahme = True
+            self.aufnahme = False
         elif symbol == arcade.key.R:
-            self.ablage = True
+            self.ablage = False
 
     def on_update(self, delta_time):
 
@@ -177,22 +181,30 @@ class FarmersLand(arcade.Window):
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sword) and self.sword_have == True and self.item_tisch_sword_have == True and self.ablage == True:
             self.ablage = False
             arcade.draw_text("Schwert kann nicht abgelegt werden da schon ein Schwert gelagert wird", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test4")
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_hacke) and self.hake_have == True and self.item_tisch_hake_have == True and self.aufnahme == True:
             self.aufnahme = False
             arcade.draw_text("Hake kann nicht aufgenommen werden da du schon eine Hacke bei dir hast", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test3")
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sichel) and self.sichel_have == True and self.item_tisch_sichel_have == True and self.aufnahme == True:
             self.aufnahme = False
             arcade.draw_text("Sichel kann nicht aufgenommen werden da du schon eine Sichel bei dir hast", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test2")
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sword) and self.sword_have == True and self.item_tisch_sword_have == True and self.aufnaheme == True:
             self.aufnahme = False
             arcade.draw_text("Schwert kann nicht aufgenommen werden da du schon ein Schwert bei dir hast", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test1")
+        
+        if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_hacke) and self.aufnahme == True and self.hake_have == False and self.item_tisch_hake_have == False:
+            self.aufnahme = False
+            arcade.draw_text("Keine Hake zum aufnehmen vorhanden", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
+        
+        if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sichel) and self.aufnahme == True and self.sichel_have == False and self.item_tisch_sichel_have == False:
+            self.aufnahme = False
+            arcade.draw_text("Keine Sichel zum aufnehmen vorhanden", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
+        
+        if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sword) and self.aufnahme == True and self.sword_have == False and self.item_tisch_sword_have == False:
+            self.aufnahme = False
+            arcade.draw_text("Kein Schwert zum aufnehmen vorhanden", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
 
         
          
