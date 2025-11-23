@@ -3,9 +3,9 @@ pyglet.options["osx_alt_loop"] = True
 
 class FarmersLand(arcade.Window):
     def __init__(self):
-        super().__init__(800, 600, "Farmers Land Beta 0.1")
+        super().__init__(1180, 850, "Farmers Land Beta 0.1")
 
-        arcade.set_background_color(arcade.color.AIR_FORCE_BLUE)
+        arcade.set_background_color(arcade.color.GO_GREEN)
 
         self.tile_map = arcade.load_tilemap("Map1.tmx", use_spatial_hash=True)
 
@@ -21,7 +21,7 @@ class FarmersLand(arcade.Window):
 
         self.kamera = arcade.camera.Camera2D()
 
-        self.solid_liste = [self.szene.get_sprite_list("Solid"),self.szene.get_sprite_list("Tile Layer 1"), self.szene.get_sprite_list("Deko"), self.szene.get_sprite_list("Npc Haus"), self.szene.get_sprite_list("Mine"), self.szene.get_sprite_list("Wasser")]
+        self.solid_liste = [self.szene.get_sprite_list("Solid"),self.szene.get_sprite_list("Tile Layer 1"), self.szene.get_sprite_list("Deko"), self.szene.get_sprite_list("Npc Haus"), self.szene.get_sprite_list("Mine"), self.szene.get_sprite_list("Wasser"), self.szene.get_sprite_list("NPC")]
 
         self.physik_engine = arcade.PhysicsEngineSimple(self.spielfigur, self.solid_liste)
 
@@ -131,52 +131,44 @@ class FarmersLand(arcade.Window):
             self.item_tisch_hake_have = True
             self.ablage = False
             arcade.draw_text("Hake abgelegt", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test12")
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sichel) and self.sichel_have == True and self.ablage == True and self.item_tisch_sichel_have == False:
             self.sichel_have = False
             self.item_tisch_sichel_have = True
             self.ablage = False
             arcade.draw_text("Sichel abgelegt", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test11")
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sword) and self.sword_have == True and self.ablage == True and self.item_tisch_sword_have == False:
             self.sword_have = False
             self.item_tisch_sword_have = True
             self.ablage = False
             arcade.draw_text("Schwert abgelegt", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test10")
         
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_hacke) and self.hake_have == False and self.item_tisch_hake_have == True and self.aufnahme == True:
             self.hake_have = True
             self.item_tisch_hake_have = False
             self.aufnahme = False
             arcade.draw_text("Hake aufgenommen", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test9")
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sichel) and self.sichel_have == False and self.item_tisch_sichel_have == True and self.aufnahme == True:
             self.sichel_have = True
             self.item_tisch_sichel_have = False
             self.aufnahme = False
             arcade.draw_text("Sichel aufgenommen", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test8")
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sword) and self.sword_have == False and self.item_tisch_sword_have == True and self.aufnahme == True:
             self.sword_have = True
             self.item_tisch_sword_have = False
             self.aufnahme = False
             arcade.draw_text("Schwert aufgenommen", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test7")
         
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_hacke) and self.hake_have == True and self.item_tisch_hake_have == True and self.ablage == True:
             self.ablage = False
             arcade.draw_text("Hake kann nicht abgelegt werden da schon eine Hacke gelagert wird", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test6")
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sichel) and self.sichel_have == True and self.item_tisch_sichel_have == True and self.ablage == True:
             self.ablage = False
             arcade.draw_text("Sichel kann nicht abgelegt werden da schon eine Sichel gelagert wird", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
-            print("test5")
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sword) and self.sword_have == True and self.item_tisch_sword_have == True and self.ablage == True:
             self.ablage = False
