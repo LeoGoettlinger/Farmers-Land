@@ -14,8 +14,8 @@ class FarmersLand(arcade.Window):
         self.spielerliste = arcade.SpriteList()
 
         self.spielfigur = arcade.Sprite("creeper.png", 0.04)
-        self.spielfigur.center_x = 20
-        self.spielfigur.center_y = 308
+        self.spielfigur.center_x = 100
+        self.spielfigur.center_y = 700
         self.szene.add_sprite("Spielfigur", self.spielfigur)
         self.spielerliste.append(self.spielfigur)
 
