@@ -204,7 +204,7 @@ class FarmersLand(arcade.Window):
         self.kamera.use()
         self.clear()
         self.szene.draw()
-        self.spielerliste.draw(pixelated=True)
+        
 
 f = FarmersLand()
 arcade.run()
