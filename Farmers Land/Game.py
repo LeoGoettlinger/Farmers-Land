@@ -13,7 +13,7 @@ class FarmersLand(arcade.Window):
 
         self.spielerliste = arcade.SpriteList()
 
-        self.spielfigur = arcade.Sprite("1 idle.png", 1)
+        self.spielfigur = arcade.Sprite("1_idle.png", 1)
         self.spielfigur.center_x = 100
         self.spielfigur.center_y = 700
         self.szene.add_sprite("Spielfigur", self.spielfigur)
