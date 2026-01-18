@@ -21,7 +21,7 @@ class FarmersLand(arcade.Window):
 
         self.kamera = arcade.camera.Camera2D()
 
-        self.solid_liste = [self.szene.get_sprite_list("Solid"),self.szene.get_sprite_list("Tile Layer 1"), self.szene.get_sprite_list("Deko"), self.szene.get_sprite_list("Npc Haus"), self.szene.get_sprite_list("Mine"), self.szene.get_sprite_list("Wasser"), self.szene.get_sprite_list("NPC"), self.szene.get_sprite_list("Wald")]
+        self.solid_liste = [self.szene.get_sprite_list("Solid"),self.szene.get_sprite_list("Tile Layer 1"), self.szene.get_sprite_list("Deko"), self.szene.get_sprite_list("Npc Haus"), self.szene.get_sprite_list("Mine"), self.szene.get_sprite_list("Wasser"), self.szene.get_sprite_list("NPC"), self.szene.get_sprite_list("Wald"), self.szene.get_sprite_list("Tiere_Zaun"), self.szene.get_sprite_list("Pfeiler")]
 
         self.physik_engine = arcade.PhysicsEngineSimple(self.spielfigur, self.solid_liste)
 
