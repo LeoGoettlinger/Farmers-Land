@@ -117,16 +117,19 @@ class FarmersLand(arcade.Window):
             for hak in arcade.check_for_collision_with_list(self.spielfigur, self.hake):
                 self.hak_have = True
             hak.kill()
+            arcade.draw_text("Hake aufgenommen", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.sichel):
             for sichl in arcade.check_for_collision_with_list(self.spielfigur, self.sichel):
                 self.sichel_have = True
             sichl.kill()
+            arcade.draw_text("Sichel aufgenommen", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
         
         if arcade.check_for_collision_with_list(self.spielfigur, self.sword):
             for schwert in arcade.check_for_collision_with_list(self.spielfigur, self.sword):
                 self.sword_have = True
             schwert.kill()
+            arcade.draw_text("Schwert aufgenommen", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
         
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_hacke) and self.hake_have == True and self.ablage == True and self.item_tisch_hake_have == False:
             self.hake_have = False
