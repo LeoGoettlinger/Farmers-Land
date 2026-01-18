@@ -45,7 +45,6 @@ class FarmersLand(arcade.Window):
 
         self.item_tisch_sword_have = True
 
-
         self.item_tisch_hacke = self.szene.get_sprite_list("Item Tisch Sense")
 
         self.item_tisch_sichel = self.szene.get_sprite_list("Item Tisch Sichel")
@@ -115,16 +114,19 @@ class FarmersLand(arcade.Window):
         self.timer -= delta_time
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.hake):
-            self.hake.remove()
-            self.hake_have = True
+            for hak in arcade.check_for_collision_with_list(self.spielfigur, self.hake):
+                self.hak_have = True
+            hak.kill()
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.sichel):
-            self.sichel.remove()
-            self.sichel_have = True
+            for sichl in arcade.check_for_collision_with_list(self.spielfigur, self.sichel):
+                self.sichel_have = True
+            sichl.kill()
         
         if arcade.check_for_collision_with_list(self.spielfigur, self.sword):
-            self.sword.remove()
-            self.sword_have = True
+            for schwert in arcade.check_for_collision_with_list(self.spielfigur, self.sword):
+                self.sword_have = True
+            schwert.kill()
         
         if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_hacke) and self.hake_have == True and self.ablage == True and self.item_tisch_hake_have == False:
             self.hake_have = False
