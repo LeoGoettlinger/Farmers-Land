@@ -1,3 +1,11 @@
+#
+# COPYING THIS CODE IS FORBIDDEN!
+# © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
+# -S-C- aka. SampleCraft
+# Code by: SampleCraft
+# Map by: Benjamin Hodzic, SampleCraft
+#
+
 import pyglet , arcade, random
 pyglet.options["osx_alt_loop"] = True
 
@@ -77,6 +85,14 @@ class FarmersLand(arcade.Window):
 
         self.ablage = False
 
+#
+# COPYING THIS CODE IS FORBIDDEN!
+# © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
+# -S-C- aka. SampleCraft
+# Code by: SampleCraft
+# Map by: Benjamin Hodzic, SampleCraft
+#
+
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP or symbol == arcade.key.W:
             self.spielfigur.change_y = 3
@@ -95,6 +111,14 @@ class FarmersLand(arcade.Window):
         elif symbol == arcade.key.R:
             self.ablage = True
 
+#
+# COPYING THIS CODE IS FORBIDDEN!
+# © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
+# -S-C- aka. SampleCraft
+# Code by: SampleCraft
+# Map by: Benjamin Hodzic, SampleCraft
+#
+
     def on_key_release(self, symbol, modifiers):
         if symbol == arcade.key.UP or symbol == arcade.key.W or symbol == arcade.key.DOWN or symbol == arcade.key.S:
             self.spielfigur.change_y = 0
@@ -104,6 +128,13 @@ class FarmersLand(arcade.Window):
             self.aufnahme = False
         elif symbol == arcade.key.R:
             self.ablage = False
+
+#
+# © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
+# -S-C- aka. SampleCraft
+# Code by: SampleCraft
+# Map by: Benjamin Hodzic, SampleCraft
+#
 
     def on_update(self, delta_time):
 
@@ -203,13 +234,34 @@ class FarmersLand(arcade.Window):
             self.aufnahme = False
             arcade.draw_text("Kein Schwert zum aufnehmen vorhanden", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
 
-        
+#
+# COPYING THIS CODE IS FORBIDDEN!
+# © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
+# -S-C- aka. SampleCraft
+# Code by: SampleCraft
+# Map by: Benjamin Hodzic, SampleCraft
+#
          
     def on_draw(self):
         self.kamera.use()
         self.clear()
         self.szene.draw()
         
+#
+# COPYING THIS CODE IS FORBIDDEN!
+# © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
+# -S-C- aka. SampleCraft
+# Code by: SampleCraft
+# Map by: Benjamin Hodzic, SampleCraft
+#
 
 f = FarmersLand()
 arcade.run()
+
+#
+# COPYING THIS CODE IS FORBIDDEN!
+# © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
+# -S-C- aka. SampleCraft
+# Code by: SampleCraft
+# Map by: Benjamin Hodzic, SampleCraft
+#
