@@ -92,6 +92,8 @@ class FarmersLand(arcade.Window):
         print("------------------------------------------------")
         print("Farmers Land Beta 0.1 Setup gestartet!")
         print("------------------------------------------------")
+        print("SETUP ASSISTENT:")
+        print("------------------------------------------------")
         print("Willkommen zu Farmers Land!")
         print("------------------------------------------------")
         print("Info:")
