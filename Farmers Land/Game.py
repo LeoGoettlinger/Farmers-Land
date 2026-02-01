@@ -118,7 +118,7 @@ class FarmersLand(arcade.Window):
         print("------------------------------------------------")
         print("Viel Spaß beim spielen!")
         print("------------------------------------------------")
-        print("AGBs und Copyright Bedingungen:")
+        print("AGBs und Bedingungen:")
         print("")
         print("Durch das starten des Spiels akzeptierst du die Copyright Bedingungen und die Nutzungsbedingungen und folgenden Bedingungen!:")
         print("Ich bestätige das ich Sicherheits Lücken oder sonstige Fehler im Spiel nicht ausnutzen werde und diese dem Entwickler melden werde!")
@@ -137,7 +137,7 @@ class FarmersLand(arcade.Window):
 
         if self.start_allowed != "OK":
             print("------------------------------------------------")
-            print("Du hast die Bedingungen nicht akzeptiert!")
+            print("OK, du hast die Bedingungen nicht akzeptiert!")
             print("Deswegen wird das Setup nun beendet!")
             print("Um die Berechtigungen doch zu akzeptieren, starte das Spiel neu und akzeptiere & bestätige dann alle Bedingungen!")
             print("------------------------------------------------")
