@@ -85,6 +85,85 @@ class FarmersLand(arcade.Window):
 
         self.ablage = False
 
+        self.feld_nachpflanzen = False
+
+        self.feld_ernten = False
+
+        print("------------------------------------------------")
+        print("Farmers Land Beta 0.1 Setup gestartet!")
+        print("------------------------------------------------")
+        print("Willkommen zu Farmers Land!")
+        print("------------------------------------------------")
+        print("Info:")
+        print("Code by SampleCraft")
+        print("Map by Benjamin Hodzic, SampleCraft")
+        print("------------------------------------------------")
+        print("Copyright Info:")
+        print("Dieses Spiel und der gesamte Code ist urheberrechtlich geschützt!")
+        print("Jegliche Vervielfältigung, Verbreitung oder sonstige Nutzung ist ohne ausdrückliche Genehmigung des Urhebers verboten!")
+        print("© Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026")
+        print("-S-C- aka. SampleCraft")
+        print("Code by: SampleCraft")
+        print("Map by: Benjamin Hodzic, SampleCraft")
+        print("COPYING THIS CODE IS FORBIDDEN!")
+        print("------------------------------------------------")
+        print("Steuerung:")
+        print("Bewegung: Pfeiltasten oder WASD")
+        print("Feld nachpflanzen: Leertaste")
+        print("Feld ernten: J")
+        print("Spiel beenden: Q")
+        print("Item aufnehmen: E")
+        print("Item ablegen: T")
+        print("Spiel neu starten: R")
+        print("------------------------------------------------")
+        print("Viel Spaß beim spielen!")
+        print("------------------------------------------------")
+        print("AGBs und Copyright Bedingungen:")
+        print("")
+        print("Durch das starten des Spiels akzeptierst du die Copyright Bedingungen und die Nutzungsbedingungen und folgenden Bedingungen!:")
+        print("Ich bestätige das ich Sicherheits Lücken oder sonstige Fehler im Spiel nicht ausnutzen werde und diese dem Entwickler melden werde!")
+        print("Ich bestätige das ich den Code oder den GESAMTEN ORDNER davon(Tile-Map inbegriffen) nicht kopieren, verbreiten sondern nur so wie gedacht nutzen werde außer ich habe eine ausdrückliche Genehmigung des Urhebers!")
+        print("Ich bestätige das ich das Spiel nur für den privaten Gebrauch nutze und nicht für kommerzielle Zwecke ohne eine ausdrückliche Genehmigung des Urhebers!")
+        print("Ich bestätige das ich keine Cheats, Hacks, Mods oder sonstige Veränderungen am Spiel vornehme die das Spielerlebnis verändern oder verbessern!")
+        print("Ich bestätige das ich keine Inhalte aus dem Spiel extrahiere/kopiere um diese anderweitig zu nutzen!")
+        print("Ich bestätige das ich keine Inhalte aus dem Spiel für eigene Projekte nutze ohne eine ausdrückliche Genehmigung des Urhebers!")
+        print("Ich bestätige auch, dass ich keine Inhalte aus dem Spiel hochlade, veröffentliche oder anderweitig verbreite ohne eine ausdrückliche Genehmigung des Urhebers!")
+        print("Ich bestätige zudem das ich an dem Code/Der Tile-Map oder generell am Spiel/ an einem Part des Spiels nicht´s ohne ausdrückliche Genehmigung des Urhebers ändere, modifiziere oder sonstige Versuche unternehme um das Spiel zu verändern!")
+        print("Ich bestätige das ich das Spiel nicht dekompiliere, reverse engineere oder sonstige Versuche unternehme um an den Quellcode zu kommen!")
+        print("Dies kann nicht wiederrufen werden!")
+        print("Wenn du nicht einverstanden bist, wird das Spiel nicht gestartet!")
+        print("------------------------------------------------")
+        self.start_allowed = input("Um dies zu bestätigen, antworten sie mit 'OK' und drücken sie Enter: ")
+
+        if self.start_allowed != "OK":
+            print("------------------------------------------------")
+            print("Du hast die Bedingungen nicht akzeptiert!")
+            print("Deswegen wird das Setup nun beendet!")
+            print("Um die Berechtigungen doch zu akzeptieren, starte das Spiel neu und akzeptiere & bestätige dann alle Bedingungen!")
+            print("------------------------------------------------")
+            arcade.close_window()
+            arcade.exit()
+        else:
+            print("------------------------------------------------")
+            print("Danke das du die Bedingungen akzeptiert hast!")
+            print("Das Spiel wird nun normal gestartet!")
+            print("Warte einen Augenblick...")
+            print("Game-Daten werden geladen...")
+            print("Sprites werden geladen...")
+            print("Level wird geladen...")
+            print("Spieler wird erstellt...")
+            print("Map wird geladen...")
+        print("------------------------------------------------")
+        print("Viel Spaß beim spielen!")
+        print("Liebe Grüße, SampleCraft & Benjamin Hodzic")
+        print("Game wird nun geladen...")
+        print("Fenster wird erstellt...")
+        print("Game erfolgreich gestartet!")
+        print("Viel Glück! Möge deine Farm die größte werden!")
+        print("Developer Note: Um das Game abzuwürgen(NICHT EMPFOHLEN: NUR wenn es sich aufgehängt hat -> ANSONSTEN: Q (im Game)) drücke Control + C(Mac) im Terminal!")
+        print("------------------------------------------------")
+
+
 #
 # COPYING THIS CODE IS FORBIDDEN!
 # © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
@@ -104,12 +183,16 @@ class FarmersLand(arcade.Window):
             self.spielfigur.change_x = 3
         elif symbol == arcade.key.Q:
             arcade.exit()
-        elif symbol == arcade.key.L:
-            self.gestorben = True
         elif symbol == arcade.key.E:
             self.aufnahme = True
-        elif symbol == arcade.key.R:
+        elif symbol == arcade.key.T:
             self.ablage = True
+        elif symbol == arcade.key.R:
+            self.__init__()
+        elif symbol == arcade.key.SPACE:
+            self.feld_nachpflanzen = True
+        elif symbol == arcade.key.J:
+            self.feld_ernten = True
 
 #
 # COPYING THIS CODE IS FORBIDDEN!
@@ -128,8 +211,13 @@ class FarmersLand(arcade.Window):
             self.aufnahme = False
         elif symbol == arcade.key.R:
             self.ablage = False
+        elif symbol == arcade.key.SPACE:
+            self.feld_nachpflanzen = False
+        elif symbol == arcade.key.J:
+            self.feld_ernten = False
 
 #
+# COPYING THIS CODE IS FORBIDDEN!
 # © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
 # -S-C- aka. SampleCraft
 # Code by: SampleCraft
