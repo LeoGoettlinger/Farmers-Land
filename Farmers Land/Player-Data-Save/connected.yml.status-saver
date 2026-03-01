@@ -1,0 +1,9 @@
+connected : TRUE
+last-connection : "2024-06-01T12:00:00Z"
+connection-status : "stable"
+trusted : TRUE
+version : "1.0.0"
+verified : TRUE
+authenticated : TRUE
+error : FALSE
+access-execute.permission : TRUE

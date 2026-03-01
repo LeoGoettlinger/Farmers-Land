@@ -89,6 +89,39 @@ class FarmersLand(arcade.Window):
 
         self.feld_ernten = False
 
+        # Geld System
+        self.geld = 100
+
+        # Inventar System
+        self.inventar = {
+            "Weizen": 0,
+            "Mais": 0,
+            "Karotten": 0,
+            "Tomaten": 0
+        }
+
+        # Ernte-Message
+        self.nachricht = ""
+        self.nachricht_timer = 0
+
+        # Crop Wachstums-Tracking (Tile-Position: Wachstumsstufe 0-4)
+        self.crop_zustaende = {}
+
+        # Ackerland Sprite Liste
+        self.ackerland_liste = self.szene.get_sprite_list("Ackerland")
+
+        # Crops Sprite Liste
+        self.crops_liste = self.szene.get_sprite_list("Crops")
+
+        # Verkaufsstelle (wird in on_update geprüft)
+        self.verkaufsstelle = None
+
+        # Verkaufen
+        self.verkaufen = False
+
+        # UI Kamera für HUD
+        self.ui_kamera = arcade.camera.Camera2D()
+
         print("------------------------------------------------")
         print("Farmers Land Beta 0.1 Setup gestartet!")
         print("------------------------------------------------")
@@ -184,6 +217,12 @@ class FarmersLand(arcade.Window):
         elif symbol == arcade.key.RIGHT or symbol == arcade.key.D:
             self.spielfigur.change_x = 3
         elif symbol == arcade.key.Q:
+            print("------------------------------------------------")
+            print("OK, du hast das Spiel mit Q verlassen!")
+            print("Deswegen wird das Spiel nun beendet!")
+            print("Danke das du Farmers Land gespielt hast!")
+            print("Liebe Grüße, SampleCraft & Benjamin Hodzic")
+            print("------------------------------------------------")
             arcade.exit()
         elif symbol == arcade.key.E:
             self.aufnahme = True
@@ -195,6 +234,8 @@ class FarmersLand(arcade.Window):
             self.feld_nachpflanzen = True
         elif symbol == arcade.key.J:
             self.feld_ernten = True
+        elif symbol == arcade.key.K:
+            self.verkaufen = True
 
 #
 # COPYING THIS CODE IS FORBIDDEN!
@@ -217,6 +258,8 @@ class FarmersLand(arcade.Window):
             self.feld_nachpflanzen = False
         elif symbol == arcade.key.J:
             self.feld_ernten = False
+        elif symbol == arcade.key.K:
+            self.verkaufen = False
 
 #
 # COPYING THIS CODE IS FORBIDDEN!
@@ -308,7 +351,7 @@ class FarmersLand(arcade.Window):
             self.aufnahme = False
             arcade.draw_text("Sichel kann nicht aufgenommen werden da du schon eine Sichel bei dir hast", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
 
-        if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sword) and self.sword_have == True and self.item_tisch_sword_have == True and self.aufnaheme == True:
+        if arcade.check_for_collision_with_list(self.spielfigur, self.item_tisch_sword) and self.sword_have == True and self.item_tisch_sword_have == True and self.aufnahme == True:
             self.aufnahme = False
             arcade.draw_text("Schwert kann nicht aufgenommen werden da du schon ein Schwert bei dir hast", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
         
@@ -324,6 +367,94 @@ class FarmersLand(arcade.Window):
             self.aufnahme = False
             arcade.draw_text("Kein Schwert zum aufnehmen vorhanden", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
 
+        # ========================================
+        # FARMING SYSTEM - ANPFLANZEN (SPACE)
+        # ========================================
+        pflanz_kosten = 10  # Kosten für Saatgut
+
+        if self.feld_nachpflanzen and self.geld >= pflanz_kosten:
+            # Prüfe ob Spieler auf Ackerland steht
+            if arcade.check_for_collision_with_list(self.spielfigur, self.ackerland_liste):
+                # Finde die genaue Position auf dem Grid
+                grid_x = int(self.spielfigur.center_x // 16)
+                grid_y = int(self.spielfigur.center_y // 16)
+                pos_key = (grid_x, grid_y)
+                
+                # Prüfe ob hier schon ein Crop ist
+                if pos_key not in self.crop_zustaende:
+                    # Pflanze Crop (zufällige Sorte)
+                    crop_arten = ["Weizen", "Mais", "Karotten", "Tomaten"]
+                    crop_art = random.choice(crop_arten)
+                    self.crop_zustaende[pos_key] = {"art": crop_art, "stufe": 1, "zeit": 0}
+                    self.geld -= pflanz_kosten
+                    self.nachricht = f"Gepflanzt: {crop_art} (-{pflanz_kosten}€)"
+                    self.nachricht_timer = 120  # 2 Sekunden bei 60 FPS
+                    self.feld_nachpflanzen = False
+
+        # ========================================
+        # FARMING SYSTEM - ERNTEN (J)
+        # ========================================
+        if self.feld_ernten:
+            grid_x = int(self.spielfigur.center_x // 16)
+            grid_y = int(self.spielfigur.center_y // 16)
+            pos_key = (grid_x, grid_y)
+            
+            if pos_key in self.crop_zustaende:
+                crop_daten = self.crop_zustaende[pos_key]
+                if crop_daten["stufe"] >= 4:  # Nur reife Crops ernten
+                    crop_art = crop_daten["art"]
+                    self.inventar[crop_art] += 1
+                    del self.crop_zustaende[pos_key]
+                    self.nachricht = f"Geerntet! +1 {crop_art}"
+                    self.nachricht_timer = 120
+                self.feld_ernten = False
+
+        # ========================================
+        # FARMING SYSTEM - WACHSTUM
+        # ========================================
+        for pos_key, crop_daten in list(self.crop_zustaende.items()):
+            if crop_daten["stufe"] < 4:
+                crop_daten["zeit"] += delta_time
+                # Wachstum alle 10 Sekunden eine Stufe
+                if crop_daten["zeit"] >= 10:
+                    crop_daten["stufe"] += 1
+                    crop_daten["zeit"] = 0
+
+        # ========================================
+        # VERKAUFEN (K)
+        # ========================================
+        if self.verkaufen:
+            # Verkaufe alle Items im Inventar
+            verkaufs_preise = {
+                "Weizen": 15,
+                "Mais": 20,
+                "Karotten": 25,
+                "Tomaten": 30
+            }
+            
+            gesamte_einnahmen = 0
+            for crop_art, anzahl in self.inventar.items():
+                if anzahl > 0:
+                    preis = verkaufs_preise.get(crop_art, 10)
+                    gesamte_einnahmen += preis * anzahl
+                    self.inventar[crop_art] = 0
+            
+            if gesamte_einnahmen > 0:
+                self.geld += gesamte_einnahmen
+                self.nachricht = f"Verkauft! +{gesamte_einnahmen}€"
+                self.nachricht_timer = 120
+            else:
+                self.nachricht = "Nichts zu verkaufen!"
+                self.nachricht_timer = 60
+            
+            self.verkaufen = False
+
+        # ========================================
+        # NACHRICHT TIMER
+        # ========================================
+        if self.nachricht_timer > 0:
+            self.nachricht_timer -= 1
+
 #
 # COPYING THIS CODE IS FORBIDDEN!
 # © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
@@ -332,11 +463,36 @@ class FarmersLand(arcade.Window):
 # Map by: Benjamin Hodzic, SampleCraft
 #
          
-    def on_draw(self):
+def on_draw(self):
+        # Zuerst die Spielszene mit Spielerkamera zeichnen
         self.kamera.use()
         self.clear()
         self.szene.draw()
         
+        # ========================================
+        # UI ANZEIGE (Geld & Inventar) - mit UI Kamera
+        # ========================================
+        self.ui_kamera.use()
+        
+        # Geld Anzeige
+        arcade.draw_text(f"Geld: {self.geld}€", 20, 810, arcade.color.GOLD, 20, bold=True)
+        
+        # Inventar Anzeige
+        y_pos = 780
+        arcade.draw_text("Inventar:", 20, y_pos, arcade.color.WHITE, 16, bold=True)
+        y_pos -= 25
+        for crop, anzahl in self.inventar.items():
+            if anzahl > 0:
+                arcade.draw_text(f"{crop}: {anzahl}", 20, y_pos, arcade.color.WHITE, 14)
+                y_pos -= 20
+        
+        # Nachricht anzeigen (über dem Spieler)
+        if self.nachricht_timer > 0:
+            arcade.draw_text(self.nachricht, self.spielfigur.center_x - 80, self.spielfigur.center_y + 40, arcade.color.YELLOW, 16, bold=True)
+        
+        # Steuerung-Hinweise
+        arcade.draw_text("SPACE=Pflanzen | J=Ernten | K=Verkaufen | E=Aufnehmen | T=Ablegen", 20, 30, arcade.color.LIGHT_GRAY, 12)
+
 #
 # COPYING THIS CODE IS FORBIDDEN!
 # © Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
