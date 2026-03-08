@@ -71,7 +71,7 @@ echo "  - pyglet==2.0.17"
 python3 -m pip install --upgrade pip
 
 # Install dependencies
-python3 -m pip install arcade==3.3.2 pyglet==2.0.17
+python3 -m pip install arcade==3.3.2 pyglet==2.0.17 PyYAML==6.0.1
 
 echo ""
 echo -e "${GREEN}Abhängigkeiten erfolgreich installiert!${NC}"

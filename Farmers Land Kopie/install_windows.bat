@@ -65,7 +65,7 @@ REM Upgrade pip first
 python -m pip install --upgrade pip
 
 REM Install dependencies
-python -m pip install arcade==3.3.2 pyglet==2.0.17
+python -m pip install arcade==3.3.2 pyglet==2.0.17 PyYAML==6.0.1
 
 echo.
 echo [INFO] Abhängigkeiten erfolgreich installiert!
