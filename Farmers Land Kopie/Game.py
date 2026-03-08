@@ -9,6 +9,12 @@
 import pyglet, arcade, random, os, yaml, json, hashlib, base64
 from pathlib import Path
 
+# Helper-Funktion für Hex-Farben
+def hex_to_color(hex_str):
+    """Konvertiert Hex-Farbstring zu RGB tuple"""
+    hex_str = hex_str.lstrip('#')
+    return tuple(int(hex_str[i:i+2], 16) for i in (0, 2, 4))
+
 pyglet.options["osx_alt_loop"] = True
 
 # ========================================
@@ -149,10 +155,12 @@ class GameData:
         self.item_tisch_sword_have = True
     
     def to_dict(self):
+        # Konvertiere tuple keys zu strings für JSON serialization
+        crop_zustaende_str_keys = {f"{k[0]},{k[1]}": v for k, v in self.crop_zustaende.items()}
         return {
             'geld': self.geld,
             'inventar': self.inventar,
-            'crop_zustaende': self.crop_zustaende,
+            'crop_zustaende': crop_zustaende_str_keys,
             'spielfigur_x': self.spielfigur_x,
             'spielfigur_y': self.spielfigur_y,
             'hake_have': self.hake_have,
@@ -167,7 +175,14 @@ class GameData:
         if data:
             self.geld = data.get('geld', 100)
             self.inventar = data.get('inventar', self.inventar)
-            self.crop_zustaende = data.get('crop_zustaende', {})
+            
+            # Konvertiere string keys zurück zu tuples
+            crop_data = data.get('crop_zustaende', {})
+            self.crop_zustaende = {}
+            for key, value in crop_data.items():
+                parts = key.split(',')
+                self.crop_zustaende[(int(parts[0]), int(parts[1]))] = value
+            
             self.spielfigur_x = data.get('spielfigur_x', 100)
             self.spielfigur_y = data.get('spielfigur_y', 700)
             self.hake_have = data.get('hake_have', False)
@@ -593,49 +608,46 @@ Durch das starten des Spiels akzeptierst du die folgenden Bedingungen:
         # Hintergrund
         self.kamera.use()
         
-        # Deko hintergrund
-        arcade.draw_lrtb_rectangle_filled(0, 1180, 850, 0, arcade.color.from_hex("2D5A27"))
+        # Deko hintergrund - lrbt = left, right, bottom, top
+        arcade.draw_lrbt_rectangle_filled(0, 1180, 0, 850, hex_to_color("2D5A27"))
         
         # Sonnenuntergang effekt
         for i in range(10):
             y = 850 - (i * 30)
-            color = arcade.color.from_hex("FF6B35")
-            alpha = 255 - (i * 20)
-            arcade.draw_lrtb_rectangle_filled(0, 1180, y + 20, y, 
-                (color[0], color[1], color[2], max(50, alpha)))
+            color = hex_to_color("FF6B35")
+            alpha = max(50, 255 - (i * 20))
+            # Als Rechteck zeichnen
+            arcade.draw_lrbt_rectangle_filled(0, 1180, y, y + 20, (color[0], color[1], color[2], alpha))
         
         # Berge im hintergrund
-        arcade.draw_triangle_filled(200, 300, 400, 600, 0, 300, arcade.color.from_hex("3D5C3D"))
-        arcade.draw_triangle_filled(500, 400, 800, 700, 200, 400, arcade.color.from_hex("2D4A2D"))
-        arcade.draw_triangle_filled(900, 350, 1100, 600, 700, 350, arcade.color.from_hex("3D5C3D"))
+        arcade.draw_triangle_filled(200, 300, 400, 600, 0, 300, hex_to_color("3D5C3D"))
+        arcade.draw_triangle_filled(500, 400, 800, 700, 200, 400, hex_to_color("2D4A2D"))
+        arcade.draw_triangle_filled(900, 350, 1100, 600, 700, 350, hex_to_color("3D5C3D"))
         
         # Bäume
         for i in range(5):
             x = 100 + i * 200
-            # Baumstamm
-            arcade.draw_rectangle_filled(x, 250, 20, 80, arcade.color.BROWN)
+            # Baumstamm: center_x=x, center_y=250, width=20, height=80
+            arcade.draw_lrbt_rectangle_filled(x - 10, x + 10, 210, 290, arcade.color.BROWN)
             # Baumkrone
-            arcade.draw_circle_filled(x, 300, 50, arcade.color.from_hex("228B22"))
-            arcade.draw_circle_filled(x - 20, 280, 30, arcade.color.from_hex("2E8B2E"))
-            arcade.draw_circle_filled(x + 20, 280, 30, arcade.color.from_hex("2E8B2E"))
+            arcade.draw_circle_filled(x, 300, 50, hex_to_color("228B22"))
+            arcade.draw_circle_filled(x - 20, 280, 30, hex_to_color("2E8B2E"))
+            arcade.draw_circle_filled(x + 20, 280, 30, hex_to_color("2E8B2E"))
         
         # Haus
         house_x, house_y = 900, 200
-        # Haus fundament
-        arcade.draw_rectangle_filled(house_x, house_y, 150, 100, arcade.color.from_hex("8B4513"))
+        # Haus fundament: center_x=house_x, center_y=house_y, width=150, height=100
+        arcade.draw_lrbt_rectangle_filled(house_x - 75, house_x + 75, house_y - 50, house_y + 50, hex_to_color("8B4513"))
         # Dach
-        arcade.draw_triangle_filled(house_x, house_y + 100, house_x - 90, house_y + 50, house_x + 90, house_y + 50, arcade.color.from_hex("A0522D"))
-        # Tür
-        arcade.draw_rectangle_filled(house_x, house_y - 20, 30, 60, arcade.color.from_hex("654321"))
-        # Fenster
-        arcade.draw_rectangle_filled(house_x - 40, house_y + 20, 25, 25, arcade.color.YELLOW)
-        arcade.draw_rectangle_filled(house_x + 40, house_y + 20, 25, 25, arcade.color.YELLOW)
+        arcade.draw_triangle_filled(house_x, house_y + 100, house_x - 90, house_y + 50, house_x + 90, house_y + 50, hex_to_color("A0522D"))
+        # Tür: center_x=house_x, center_y=house_y-20, width=30, height=60
+        arcade.draw_lrbt_rectangle_filled(house_x - 15, house_x + 15, house_y - 50, house_y + 10, hex_to_color("654321"))
+        # Fenster: center_x=house_x-40, center_y=house_y+20, width=25, height=25
+        arcade.draw_lrbt_rectangle_filled(house_x - 52, house_x - 27, house_y + 7, house_y + 32, arcade.color.YELLOW)
+        arcade.draw_lrbt_rectangle_filled(house_x + 27, house_x + 52, house_y + 7, house_y + 32, arcade.color.YELLOW)
         
         # UI Kamera
         self.ui_kamera.use()
-        
-        # Titel box
-        title_box = arcade.gui.UIBoxLayout()
         
         # Start menü panel
         panel_width = 500
@@ -643,10 +655,11 @@ Durch das starten des Spiels akzeptierst du die folgenden Bedingungen:
         panel_x = 590
         panel_y = 500
         
-        # Panel hintergrund mit transparenz
-        arcade.draw_rectangle_filled(panel_x, panel_y, panel_width, panel_height, 
-            arcade.color.from_hex("1A1A2E"))
-        arcade.draw_rectangle_outline(panel_x, panel_y, panel_width, panel_height, 
+        # Panel hintergrund mit transparenz: center_x=panel_x, center_y=panel_y, width=500, height=400
+        arcade.draw_lrbt_rectangle_filled(panel_x - 250, panel_x + 250, panel_y - 200, panel_y + 200, 
+            hex_to_color("1A1A2E"))
+        # Outline: center_x=panel_x, center_y=panel_y, width=500, height=400
+        arcade.draw_lrbt_rectangle_outline(panel_x - 250, panel_x + 250, panel_y - 200, panel_y + 200, 
             arcade.color.GOLD, 4)
         
         # Titel
@@ -674,9 +687,9 @@ Durch das starten des Spiels akzeptierst du die folgenden Bedingungen:
             y = panel_y + 10 - i * 30
             arcade.draw_text(feature, panel_x - 150, y, arcade.color.WHITE, 16)
         
-        # Start button bereich
-        arcade.draw_rectangle_filled(panel_x, panel_y - 120, 300, 50, arcade.color.from_hex("4A7C59"))
-        arcade.draw_rectangle_outline(panel_x, panel_y - 120, 300, 50, arcade.color.GOLD, 2)
+        # Start button bereich: center_x=panel_x, center_y=panel_y-120, width=300, height=50
+        arcade.draw_lrbt_rectangle_filled(panel_x - 150, panel_x + 150, panel_y - 145, panel_y - 95, hex_to_color("4A7C59"))
+        arcade.draw_lrbt_rectangle_outline(panel_x - 150, panel_x + 150, panel_y - 145, panel_y - 95, arcade.color.GOLD, 2)
         arcade.draw_text("DRÜCKE ENTER ZU STARTEN", panel_x, panel_y - 130, 
             arcade.color.WHITE, 18, bold=True, anchor_x="center")
         

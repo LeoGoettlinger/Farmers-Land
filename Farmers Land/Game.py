@@ -246,13 +246,17 @@ class FarmersLand(arcade.Window):
 #
 
     def on_key_release(self, symbol, modifiers):
-        if symbol == arcade.key.UP or symbol == arcade.key.W or symbol == arcade.key.DOWN or symbol == arcade.key.S:
+        if symbol == arcade.key.UP or symbol == arcade.key.W:
             self.spielfigur.change_y = 0
-        elif symbol == arcade.key.LEFT or symbol == arcade.key.A or symbol == arcade.key.RIGHT or symbol == arcade.key.D:
+        elif symbol == arcade.key.DOWN or symbol == arcade.key.S:
+            self.spielfigur.change_y = 0
+        elif symbol == arcade.key.LEFT or symbol == arcade.key.A:
+            self.spielfigur.change_x = 0
+        elif symbol == arcade.key.RIGHT or symbol == arcade.key.D:
             self.spielfigur.change_x = 0
         elif symbol == arcade.key.E:
             self.aufnahme = False
-        elif symbol == arcade.key.R:
+        elif symbol == arcade.key.T:
             self.ablage = False
         elif symbol == arcade.key.SPACE:
             self.feld_nachpflanzen = False
@@ -279,7 +283,7 @@ class FarmersLand(arcade.Window):
 
         if arcade.check_for_collision_with_list(self.spielfigur, self.hake):
             for hak in arcade.check_for_collision_with_list(self.spielfigur, self.hake):
-                self.hak_have = True
+                self.hake_have = True
             hak.kill()
             arcade.draw_text("Hake aufgenommen", self.spielfigur.center_x - 40, self.spielfigur.center_y + 20, arcade.color.WHITE, 12)
 

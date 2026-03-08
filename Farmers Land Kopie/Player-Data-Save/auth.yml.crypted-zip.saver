@@ -1,0 +1,14 @@
+authed : TRUE
+auth-key : "1234567890abcdef-AUTH_KEY.json.saver"
+last-login : "2024-06-01T12:00:00Z"
+permissions :
+    execute : TRUE
+status : "active"
+blocked : FALSE
+trust : TRUE
+api-connection : "connected"
+api-key : "1234567890abcdef-AUTH_KEY.json.saver"
+last-api-login : "2024-06-01T12:00:00Z"
+agbs-accepted : TRUE
+privacy-policy-accepted : TRUE
+terms-of-service-accepted : TRUE
