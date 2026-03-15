@@ -87,14 +87,79 @@ if not exist "Map1.tmx" (
 )
 
 
-echo [INFO] Starte Farmers Land...
 echo.
-echo ============================================
-echo Viel Spass beim Spielen!
+echo ------------------------------------------------
+echo Farmers Land Beta 0.1 Setup gestartet!
+echo ------------------------------------------------
+echo SETUP ASSISTENT:
+echo ------------------------------------------------
+echo Willkommen zu Farmers Land!
+echo ------------------------------------------------
+echo Info:
+echo Code by SampleCraft
+echo Map by Benjamin Hodzic, SampleCraft
+echo ------------------------------------------------
+echo Copyright Info:
+echo Dieses Spiel und der gesamte Code ist urheberrechtlich geschützt!
+echo Jegliche Vervielfältigung, Verbreitung oder sonstige Nutzung ist ohne ausdrückliche Genehmigung des Urhebers verboten!
+echo ^© Copyright Leo Göttlinger(aka. SampleCraft) 2025-2026
+echo -S-C- aka. SampleCraft
 echo Code by: SampleCraft
 echo Map by: Benjamin Hodzic, SampleCraft
-echo ============================================
+echo COPYING THIS CODE IS FORBIDDEN!
+echo ------------------------------------------------
+echo Steuerung:
+echo Bewegung: Pfeiltasten oder WASD
+echo Feld nachpflanzen: Leertaste
+echo Feld ernten: J
+echo Spiel beenden: Q
+echo Item aufnehmen: E
+echo Item ablegen: T
+echo Spiel neu starten: R
+echo ------------------------------------------------
+echo Viel Spaß beim spielen!
+echo ------------------------------------------------
+echo AGBs und Bedingungen:
+
 echo.
+echo Durch das starten des Spiels akzeptierst du die Copyright Bedingungen und die Nutzungsbedingungen und folgenden Bedingungen!:
+echo Ich bestätige das ich Sicherheits Lücken oder sonstige Fehler im Spiel nicht ausnutzen werde und diese dem Entwickler melden werde!
+echo Ich bestätige das ich den Code oder den GESAMTEN ORDNER davon(Tile-Map inbegriffen) nicht kopieren, verbreiten sondern nur so wie gedacht nutzen werde außer ich habe eine ausdrückliche Genehmigung des Urhebers!
+echo Ich bestätige das ich das Spiel nur für den privaten Gebrauch nutze und nicht für kommerzielle Zwecke ohne eine ausdrückliche Genehmigung des Urhebers!
+echo Ich bestätige das ich keine Cheats, Hacks, Mods oder sonstige Veränderungen am Spiel vornehme die das Spielerlebnis verändern oder verbessern!
+echo Ich bestätige das ich keine Inhalte aus dem Spiel extrahiere/kopiere um diese anderweitig zu nutzen!
+echo Ich bestätige das ich keine Inhalte aus dem Spiel für eigene Projekte nutze ohne eine ausdrückliche Genehmigung des Urhebers!
+echo Ich bestätige auch, dass ich keine Inhalte aus dem Spiel hochlade, veröffentliche oder anderweitig verbreite ohne eine ausdrückliche Genehmigung des Urhebers!
+echo Ich bestätige zudem das ich an dem Code/Der Tile-Map oder generell am Spiel/ an einem Part des Spiels nicht´s ohne ausdrückliche Genehmigung des Urhebers ändere, modifiziere oder sonstige Versuche unternehme um das Spiel zu verändern!
+echo Ich bestätige das ich das Spiel nicht dekompiliere, reverse engineere oder sonstige Versuche unternehme um an den Quellcode zu kommen!
+echo Dies kann nicht wiederrufen werden!
+echo Wenn du nicht einverstanden bist, wird das Spiel nicht gestartet!
+echo ------------------------------------------------
+set /p confirmation="Um dies zu bestätigen, antworten sie mit 'OK' und drücken sie Enter: "
+if /i not "%confirmation%"=="OK" (
+    echo Bestätigung fehlgeschlagen. Setup wird beendet.
+    deactivate
+    pause
+    exit /b 1
+)
+echo ------------------------------------------------
+echo Danke das du die Bedingungen akzeptiert hast!
+echo Das Spiel wird nun normal gestartet!
+echo Warte einen Augenblick...
+echo Game-Daten werden geladen...
+echo Sprites werden geladen...
+echo Level wird geladen...
+echo Spieler wird erstellt...
+echo Map wird geladen...
+echo ------------------------------------------------
+echo Viel Spaß beim spielen!
+echo Liebe Grüße, SampleCraft ^& Benjamin Hodzic
+echo Game wird nun geladen...
+echo Fenster wird erstellt...
+echo Game erfolgreich gestartet!
+echo Viel Glück! Möge deine Farm die größte werden!
+echo Developer Note: Um das Game abzuwürgen(NICHT EMPFOHLEN: NUR wenn es sich aufgehängt hat -^> ANSONSTEN: Q (im Game)) drücke Control + C im Terminal!
+echo ------------------------------------------------
 
 REM Run the game
 python Game.py
