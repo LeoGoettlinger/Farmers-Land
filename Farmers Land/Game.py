@@ -174,7 +174,7 @@ class FarmersLand(arcade.Window):
             print("------------------------------------------------")
             print("OK, du hast die Bedingungen nicht akzeptiert!")
             print("Deswegen wird das Setup nun beendet!")
-            print("Um die Berechtigungen doch zu akzeptieren, starte das Spiel neu und akzeptiere & bestätige dann alle Bedingungen!")
+            print("Um die Bedingungen doch zu akzeptieren, starte das Spiel neu und akzeptiere & bestätige dann alle Bedingungen!")
             print("------------------------------------------------")
             arcade.close_window()
             arcade.exit()
@@ -394,6 +394,7 @@ class FarmersLand(arcade.Window):
                     self.nachricht = f"Gepflanzt: {crop_art} (-{pflanz_kosten}€)"
                     self.nachricht_timer = 120  # 2 Sekunden bei 60 FPS
                     self.feld_nachpflanzen = False
+#                    self.ackerland_liste.append(arcade.Sprite(f"{crop_art}.png", 1, center_x=grid_x*16+8, center_y=grid_y*16+8))
 
         # ========================================
         # FARMING SYSTEM - ERNTEN (J)
