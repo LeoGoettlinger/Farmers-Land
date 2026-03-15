@@ -63,15 +63,14 @@ python3 -m venv venv
 # Activate virtual environment
 source venv/bin/activate
 
-echo -e "${GREEN}Installiere Abhängigkeiten...${NC}"
-echo "  - arcade==3.3.2"
-echo "  - pyglet==2.0.17"
+echo -e "${GREEN}Installiere Abhängigkeiten aus requirements.txt...${NC}"
 
 # Upgrade pip first
 python3 -m pip install --upgrade pip
 
-# Install dependencies
-python3 -m pip install arcade==3.3.2 pyglet==2.0.17 PyYAML==6.0.1
+# Install dependencies from requirements.txt
+python3 -m pip install -r requirements.txt
+
 
 echo ""
 echo -e "${GREEN}Abhängigkeiten erfolgreich installiert!${NC}"
@@ -85,6 +84,14 @@ if [ ! -f "Game.py" ]; then
     read -p "Drücke Enter um zu beenden..."
     exit 1
 fi
+
+# Check if Map1.tmx exists (required for game)
+if [ ! -f "Map1.tmx" ]; then
+    echo -e "${YELLOW}[WARNUNG] Map1.tmx nicht gefunden!${NC}"
+    echo "Das Spiel startet mit leerer Szene. Bitte füge Map1.tmx hinzu."
+    echo ""
+fi
+
 
 echo -e "${GREEN}Starte Farmers Land...${NC}"
 echo ""

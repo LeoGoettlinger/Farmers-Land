@@ -57,15 +57,14 @@ python -m venv venv
 REM Activate virtual environment
 call venv\Scripts\activate.bat
 
-echo [INFO] Installiere Abhängigkeiten...
-echo   - arcade==3.3.2
-echo   - pyglet==2.0.17
+echo [INFO] Installiere Abhängigkeiten aus requirements.txt...
 
 REM Upgrade pip first
 python -m pip install --upgrade pip
 
-REM Install dependencies
-python -m pip install arcade==3.3.2 pyglet==2.0.17 PyYAML==6.0.1
+REM Install dependencies from requirements.txt
+python -m pip install -r requirements.txt
+
 
 echo.
 echo [INFO] Abhängigkeiten erfolgreich installiert!
@@ -79,6 +78,14 @@ if not exist "Game.py" (
     pause
     exit /b 1
 )
+
+REM Check if Map1.tmx exists (required for game)
+if not exist "Map1.tmx" (
+    echo [WARNUNG] Map1.tmx nicht gefunden!
+    echo Das Spiel startet mit leerer Szene. Bitte fuege Map1.tmx hinzu.
+    echo.
+)
+
 
 echo [INFO] Starte Farmers Land...
 echo.

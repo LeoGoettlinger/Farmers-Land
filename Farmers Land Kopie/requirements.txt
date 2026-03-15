@@ -1,6 +1,3 @@
-# Farmers Land - Dependencies
-# Install with: pip install -r requirements.txt
-
 arcade==3.3.2
-pyglet==2.0.17
-PyYAML==6.0.1
+PyYAML==6.0.2
+
